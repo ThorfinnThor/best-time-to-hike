@@ -29,6 +29,12 @@ import { winterHikingSpainIslandsMainland } from "./winter-hiking-spain-islands-
 import { salkantayVsAusangateTrekkingMonthsPeru } from "./salkantay-vs-ausangate-trekking-months-peru";
 import { norwayHikingJuneJulySeptember } from "./norway-hiking-june-july-september";
 import { patagoniaHikingDecemberJanuaryMarch } from "./patagonia-hiking-december-january-march";
+import { cinqueTerreVsAmalfiCoastHikingSpringAutumn } from "./cinque-terre-vs-amalfi-coast-hiking-spring-autumn";
+import { autumnHikingGermanyRainTemperatureDaylight } from "./autumn-hiking-germany-rain-temperature-daylight";
+import { hikingPortugalGeresSerraDaEstrela } from "./hiking-portugal-geres-serra-da-estrela";
+import { picosDeEuropaHikingBestMonthsRainfall } from "./picos-de-europa-hiking-best-months-rainfall";
+import { costaRicaHikingArenalChirripo } from "./costa-rica-hiking-arenal-chirripo";
+import { highTatrasHikingOctoberSnowDaylight } from "./high-tatras-hiking-october-snow-daylight";
 
 export const BLOG_POSTS: readonly BlogPost[] = [
   dryDoesNotMeanHikeable,
@@ -61,4 +67,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   salkantayVsAusangateTrekkingMonthsPeru,
   norwayHikingJuneJulySeptember,
   patagoniaHikingDecemberJanuaryMarch,
+  cinqueTerreVsAmalfiCoastHikingSpringAutumn,
+  autumnHikingGermanyRainTemperatureDaylight,
+  hikingPortugalGeresSerraDaEstrela,
+  picosDeEuropaHikingBestMonthsRainfall,
+  costaRicaHikingArenalChirripo,
+  highTatrasHikingOctoberSnowDaylight,
 ];
