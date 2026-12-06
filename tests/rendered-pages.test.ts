@@ -7,6 +7,7 @@ import { locales, monthName, themeKeys, themes } from "../lib/i18n/config";
 import { links } from "../lib/i18n/links";
 import { publicIndexTargetUrlCount } from "../lib/seo/editorial-index";
 import { blogPostsForLocale } from "../lib/blog/content";
+import { imageFor } from "../lib/media/images";
 
 /**
  * Assertions against the built HTML.
@@ -38,6 +39,34 @@ const PAGES = [
   "en/best-hiking-destinations/june/index.html",
   "en/methodology/index.html",
 ];
+
+test("the six December articles publish their dates, image credits and matching index metadata", {skip: !built}, () => {
+  for (const locale of locales) {
+    const released = blogPostsForLocale(locale).filter((post) => post.publishedAt === "2026-12-06");
+    assert.equal(released.length, 6);
+    const archive = page(`${locale}/blog/index.html`).replace(/<script[\s\S]*?<\/script>/g, "");
+    const articleLinks = Array.from(archive.matchAll(/class="blog-card" href="([^"]+)"/g), (match) => match[1]);
+    assert.deepEqual(articleLinks.slice(0, 6), released.map((post) => `${links.blogPost(locale, post.slug)}/`));
+    for (const post of released) {
+      const html = page(`${locale}/blog/${post.slug}/index.html`);
+      const body = html.replace(/<script[\s\S]*?<\/script>/g, "");
+      const image = imageFor(post.heroImageSlug!)!;
+      assert.match(body, /<meta name="robots" content="index, follow"/);
+      assert.ok(body.includes(`<link rel="canonical" href="https://besttimetohike.com/${locale}/blog/${post.slug}/"`));
+      assert.match(body, /<time dateTime="2026-12-06">/);
+      const data = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs), (match) => JSON.parse(match[1]));
+      const article = data.flatMap((entry) => Array.isArray(entry) ? entry : entry["@graph"] ?? [entry]).find((entry) => entry["@type"] === "BlogPosting");
+      assert.ok(article, `${post.slug}: missing article structured data`);
+      assert.equal(article.datePublished, post.publishedAt);
+      assert.equal(article.dateModified, post.modifiedAt);
+      assert.equal(article.headline, post.translations[locale].title);
+      assert.ok(body.includes(`href="${image.sourceUrl.replace(/&/g, "&amp;")}"`));
+      assert.ok(body.includes(`href="${image.licenceUrl}"`));
+      assert.ok(body.includes(`width="${image.width}" height="${image.height}"`));
+      assert.ok(page("sitemap.xml").includes(`https://besttimetohike.com/${locale}/blog/${post.slug}/`));
+    }
+  }
+});
 
 test("category links open unselected month pickers in both languages", {skip: !built}, () => {
   for (const locale of locales) {

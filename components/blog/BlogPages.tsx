@@ -37,9 +37,9 @@ function Article({post, locale}: {post: BlogPost; locale: Locale}) {
       <span className="eyebrow">{t(locale).blog.categories[translation.category]}</span>
       <h1>{translation.title}</h1>
       <p>{translation.description}</p>
-      <small>{t(locale).blog.readingTime(translation.readingMinutes)}</small>
+      <small>{post.publishedAt ? <><time dateTime={post.publishedAt}>{publishedDate(post, locale)}</time><span aria-hidden="true"> · </span></> : null}{t(locale).blog.readingTime(translation.readingMinutes)}</small>
     </header>
-    {image ? <figure className="blog-hero-image"><Image src={image.file} alt={translation.heroAlt} width={image.width ?? 2400} height={image.height ?? 1600} priority sizes="(max-width: 720px) 100vw, 1200px"/><figcaption>{image.attribution}</figcaption></figure> : null}
+    {image ? <figure className="blog-hero-image"><Image src={image.file} alt={translation.heroAlt} width={image.width ?? 2400} height={image.height ?? 1600} priority sizes="(max-width: 720px) 100vw, 1200px"/><figcaption>{image.attribution}{" · "}<a href={image.sourceUrl}>{locale === "de" ? "Bildquelle" : "Image source"}</a>{image.licenceUrl ? <>{" · "}<a href={image.licenceUrl}>{locale === "de" ? "Lizenz" : "Licence"}</a></> : null}</figcaption></figure> : null}
     <div className="blog-blocks">{translation.blocks.map((block, index) => <Block block={block} locale={locale} key={`${block.type}-${index}`}/>)}</div>
   </article>;
 }
