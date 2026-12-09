@@ -31,7 +31,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ComparisonTool } from "@/components/compare/ComparisonTool";
 import { routeCatalog } from "@/lib/seo/route-catalog";
-import type { ComponentScores, Locale, PublicDestination } from "@/lib/data/types";
+import type { ComponentScores, Locale, PublicDestination, Ranking } from "@/lib/data/types";
 import { AffiliateDestinationModules } from "@/components/affiliate/AffiliateDestinationModules";
 import { DestinationFaq } from "@/components/seo/DestinationFaq";
 import { countryName, destinationName } from "@/lib/i18n/names";
@@ -155,6 +155,15 @@ function FinderPage({locale}:{locale:Locale}) {
   return <><section className="page-intro tool-intro"><span className="eyebrow">{copy.pageEyebrow}</span><h1>{copy.pageHeading}</h1><p>{copy.pageSub}</p></section><div className="finder-page"><Finder destinations={getSearchIndex()} locale={locale}/></div><MethodNote locale={locale}/></>;
 }
 
+/**
+ * Breadcrumbs and the top of the list as an ItemList, for a month ranking. The
+ * list names the year-round destination pages, which are the indexable ones.
+ */
+function rankingStructuredData(locale:Locale, page:PageId, name:string, ranking:Ranking, parent:PageId = {kind:"rankingIndex"}, parentName: string = t(locale).ranking.heading) {
+  const trail=[{name: t(locale).brand, path: pathFor({kind:"home"}, locale)}, {name: parentName, path: pathFor(parent, locale)}, {name, path: pathFor(page, locale)}];
+  return <><JsonLd data={breadcrumbLd(trail)}/><JsonLd data={rankingLd(name, ranking.entries.slice(0, 20).map((entry) => ({name: destinationName(entry, locale), path: pathFor({kind:"destination", slug: entry.slug}, locale)})))}/><Breadcrumbs trail={trail} locale={locale}/></>;
+}
+
 function renderPage(locale:Locale,page:PageId):React.ReactNode {
   switch (page.kind) {
     case "home": return <><JsonLd data={webSiteLd(locale)}/><JsonLd data={organisationLd()}/><HomePage locale={locale}/></>;
@@ -179,13 +188,13 @@ function renderPage(locale:Locale,page:PageId):React.ReactNode {
       {destination.recommendationEligible ? <AffiliateDestinationModules destinationId={destination.id} destinationName={destination.name} locale={locale}/> : null}
     </>; }
     case "destinationMonth": { const destination=getDestination(page.slug); if(!destination) notFound(); return <MonthPage destination={destination} month={page.month} locale={locale}/>; }
-    case "ranking": return <RankingPage ranking={getRanking(page.month)} locale={locale}/>;
+    case "ranking": return <>{rankingStructuredData(locale, page, t(locale).ranking.headingIn(monthName(page.month, locale)), getRanking(page.month))}<RankingPage ranking={getRanking(page.month)} locale={locale}/></>;
     case "areaRanking": { const area=areaById(page.area); if(!area) notFound();
       const label=taxonomyLabel(locale, area.kind === "continent" ? "continents" : "regions", area.id);
       const trail=[{name: t(locale).brand, path: pathFor({kind:"home"}, locale)}, {name: label, path: pathFor(page, locale)}];
       return <><JsonLd data={breadcrumbLd(trail)}/><JsonLd data={rankingLd(label, area.destinations.slice(0, 20).map((destination) => ({name: destinationName(destination, locale), path: pathFor({kind:"destination", slug: destination.slug}, locale)})))}/>
         <Breadcrumbs trail={trail} locale={locale}/><AreaRankingPage area={area} locale={locale}/><MethodNote locale={locale}/></>; }
-    case "themeRanking": { const copy=t(locale); const title=copy.ranking.themeTitle(copy.ranking.themes[page.theme], monthName(page.month,locale)); return <RankingPage ranking={getRanking(page.month,themes[page.theme])} locale={locale} title={title}/>; }
+    case "themeRanking": { const copy=t(locale); const title=copy.ranking.themeTitle(copy.ranking.themes[page.theme], monthName(page.month,locale)); return <>{rankingStructuredData(locale, page, title, getRanking(page.month,themes[page.theme]), {kind:"themeIndex", theme: page.theme}, copy.ranking.themes[page.theme])}<RankingPage ranking={getRanking(page.month,themes[page.theme])} locale={locale} title={title}/></>; }
     case "blogIndex": {
       const trail=[{name: t(locale).brand, path: pathFor({kind:"home"}, locale)}, {name: t(locale).blog.indexLabel, path: pathFor(page, locale)}];
       return <><JsonLd data={breadcrumbLd(trail)}/><JsonLd data={blogCollectionLd(locale)}/><Breadcrumbs trail={trail} locale={locale}/><BlogIndex locale={locale}/></>;

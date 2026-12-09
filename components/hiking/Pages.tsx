@@ -14,6 +14,7 @@ import { COMPONENT_KEYS, CRITICAL_COMPONENT_FLOOR, CRITICAL_COMPONENT_KEYS, type
 import { DestinationPlanning, MonthPlanning } from "./DestinationPlanning";
 import { DestinationImage } from "@/components/media/DestinationImage";
 import { RankingExplorer } from "./RankingMonths";
+import { monthSummary } from "@/lib/hiking/month-summary";
 import { AffiliateDestinationModules } from "@/components/affiliate/AffiliateDestinationModules";
 import { routeAboveModel } from "@/lib/hiking/route-above-model";
 
@@ -137,7 +138,27 @@ export function RankingPage({ranking,locale,title}:{ranking:Ranking;locale:Local
       .map((key) => ({href: links.themeRanking(locale, key, ranking.month), label: copy.ranking.themeTitle(copy.ranking.themes[key], month)})),
   ];
   const entries = ranking.entries.map((entry) => ({ ...entry, continent: getDestination(entry.slug)?.continent ?? "" }));
-  return <><section className="page-intro"><span className="eyebrow">{monthName(ranking.month,locale)} · {rankingThemeLabel(ranking.theme, locale)}</span><h1>{title ?? copy.ranking.headingIn(monthName(ranking.month,locale))}</h1><p>{copy.ranking.intro}</p></section><section className="content-section"><RankingExplorer locale={locale} theme={theme} selectedMonth={ranking.month} entries={entries}/></section><ExploreLinks eyebrow={copy.explore.eyebrow} heading={copy.explore.rankingHeading(month)} groups={[{title: copy.explore.otherRankingsGroup, links: otherRankings}, {title: copy.explore.openAreasGroup, links: areasOpenIn(ranking.month).map(({area, count})=>({href: links.areaRanking(locale, area.id), label: copy.explore.areaCount(areaLabel(area, locale), count)}))}]}/><MethodNote locale={locale}/></>;
+  return <><section className="page-intro"><span className="eyebrow">{monthName(ranking.month,locale)} · {rankingThemeLabel(ranking.theme, locale)}</span><h1>{title ?? copy.ranking.headingIn(monthName(ranking.month,locale))}</h1><p>{copy.ranking.intro}</p></section><MonthSummaryBlock locale={locale} month={ranking.month} entries={entries}/><section className="content-section"><RankingExplorer locale={locale} theme={theme} selectedMonth={ranking.month} entries={entries}/></section><ExploreLinks eyebrow={copy.explore.eyebrow} heading={copy.explore.rankingHeading(month)} groups={[{title: copy.explore.otherRankingsGroup, links: otherRankings}, {title: copy.explore.openAreasGroup, links: areasOpenIn(ranking.month).map(({area, count})=>({href: links.areaRanking(locale, area.id), label: copy.explore.areaCount(areaLabel(area, locale), count)}))}]}/><MethodNote locale={locale}/></>;
+}
+
+/** The direct answer above the cards: count, temperature and wet-day spread, and each continent's leader. */
+function MonthSummaryBlock({locale, month, entries}:{locale:Locale; month:number; entries:Parameters<typeof monthSummary>[0]}) {
+  const copy = t(locale).ranking;
+  const summary = monthSummary(entries);
+  if (!summary.count) return null;
+  const name = monthName(month, locale);
+  return <section className="content-section month-summary">
+    <span className="eyebrow">{copy.summaryEyebrow}</span>
+    <h2>{copy.summaryHeading(name)}</h2>
+    <p>{copy.summaryCount(summary.count, name)}{summary.top ? ` ${copy.summarySpread(summary.top.size, degreesC(summary.top.tempMinC, locale), degreesC(summary.top.tempMaxC, locale), summary.top.wetMinPct, summary.top.wetMaxPct)}` : ""}</p>
+    <h3>{copy.summaryLeaders}</h3>
+    <ul>{summary.leaders.map(({continent, entry}) => <li key={continent}>
+      <span>{taxonomyLabel(locale, "continents", continent)}</span>
+      <a href={`${links.destination(locale, entry.slug)}/`}>{destinationName(entry, locale)}</a>
+      <strong>{entry.score}</strong>
+    </li>)}</ul>
+    <p className="month-summary-note">{copy.summaryNote}</p>
+  </section>;
 }
 
 export function ComparisonPage({comparison,locale}:{comparison:Comparison;locale:Locale}) {

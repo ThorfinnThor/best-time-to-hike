@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import manifest from "../../data-config/sources/destination-images.json";
-import { cardFileFor } from "../../lib/media/images";
+import { cardFileFor, smallCardFileFor } from "../../lib/media/images";
 
 /**
  * Card-sized copies of the destination photographs.
@@ -18,19 +18,23 @@ import { cardFileFor } from "../../lib/media/images";
  */
 const PUBLIC = "public";
 export const CARD_WIDTH = 960;
+/** For cards drawn about 300-400 px wide on a phone; picked by srcset, never forced. */
+export const SMALL_CARD_WIDTH = 640;
 
 async function main() {
   let written = 0;
   for (const {file} of manifest.images as Array<{file: string}>) {
     const source = join(PUBLIC, file);
     if (!existsSync(source)) continue;
-    await sharp(source)
-      .resize({width: CARD_WIDTH, withoutEnlargement: true})
-      .webp({quality: 72, effort: 6})
-      .toFile(join(PUBLIC, cardFileFor(file)));
-    written += 1;
+    for (const [width, target] of [[CARD_WIDTH, cardFileFor(file)], [SMALL_CARD_WIDTH, smallCardFileFor(file)]] as const) {
+      await sharp(source)
+        .resize({width, withoutEnlargement: true})
+        .webp({quality: 72, effort: 6})
+        .toFile(join(PUBLIC, target));
+      written += 1;
+    }
   }
-  console.log(`Card images: ${written} written at ${CARD_WIDTH}px.`);
+  console.log(`Card images: ${written} written at ${CARD_WIDTH}px and ${SMALL_CARD_WIDTH}px.`);
 }
 
 main().catch((error) => {
