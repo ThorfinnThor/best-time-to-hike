@@ -420,6 +420,12 @@ export const DICT = {
       body: "This path is outside our published map.",
       home: "Back to basecamp",
     },
+    dataLicence: {
+      heading: "Licence of the data",
+      body: "The hiking scores, monthly climate figures and rankings published under /data/hiking/ are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). You may share and adapt them, also commercially, if you credit them, for example: “BestTimeToHike (besttimetohike.com), CC BY 4.0. Contains modified Copernicus Climate Change Service information 1991–2025.”",
+      scope: "The licence does not cover the destination photographs, which keep the licences listed on the image credits page, nor the text and design of this website.",
+      link: "Read the CC BY 4.0 licence",
+    },
     withheld: {
       eyebrow: "What we do not recommend",
       heading: (count: number) => `${count} destinations carry no recommendation`,
@@ -1034,6 +1040,12 @@ export const DICT = {
       title: "Weg nicht gefunden",
       body: "Dieser Pfad liegt außerhalb unserer veröffentlichten Karte.",
       home: "Zurück zum Basislager",
+    },
+    dataLicence: {
+      heading: "Lizenz der Daten",
+      body: "Die unter /data/hiking/ veröffentlichten Wanderwerte, monatlichen Klimakennzahlen und Ranglisten stehen unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Du darfst sie teilen und bearbeiten, auch kommerziell, wenn du sie nennst, zum Beispiel: „BestTimeToHike (besttimetohike.com), CC BY 4.0. Enthält veränderte Informationen des Copernicus Climate Change Service 1991–2025.“",
+      scope: "Die Lizenz gilt nicht für die Zielfotos, die ihre auf der Seite Bildnachweis genannten Lizenzen behalten, und nicht für Texte und Gestaltung dieser Website.",
+      link: "Zur Lizenz CC BY 4.0",
     },
     withheld: {
       eyebrow: "Was wir nicht empfehlen",

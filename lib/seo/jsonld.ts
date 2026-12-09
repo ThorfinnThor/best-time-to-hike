@@ -7,6 +7,9 @@ import { getManifest } from "@/lib/data/load";
 import { blogPostsForLocale, type BlogPost } from "@/lib/blog/content";
 import { countryName, destinationName } from "@/lib/i18n/names";
 
+/** The licence of the derived hiking dataset (scores, monthly figures, rankings). Photographs keep their own. */
+export const DATASET_LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/";
+
 const pageUrl = (path: string) => absoluteUrl(path.endsWith("/") ? path : `${path}/`);
 
 /** Structured data. Every value is taken from the published dataset. */
@@ -45,6 +48,7 @@ export function datasetLd(locale: Locale) {
     creator: {"@type": "Organization", "@id": absoluteUrl("/#organization"), name: SITE.name, url: SITE.url},
     isPartOf: {"@id": absoluteUrl("/#website")},
     isBasedOn: "https://doi.org/10.24381/ee82e357",
+    license: DATASET_LICENCE_URL,
     citation: "ERA5-Land hourly time-series data, DOI 10.24381/ee82e357",
     temporalCoverage: `${manifest.climateNormal.startYear}/${manifest.climateNormal.endYear}`,
     dateModified: manifest.generatedAt,

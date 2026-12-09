@@ -21,7 +21,7 @@ import { altLanguages } from "@/lib/i18n/links";
 import { absoluteUrl, SITE } from "@/lib/site";
 import { pathFor, resolvePageId, type PageId } from "@/lib/i18n/resolve";
 import { pageSeo } from "@/lib/seo/page-seo";
-import { blogCollectionLd, blogPostingLd, breadcrumbLd, datasetLd, destinationFaqLd, destinationPageLd, organisationLd, rankingLd, webSiteLd } from "@/lib/seo/jsonld";
+import { blogCollectionLd, blogPostingLd, breadcrumbLd, DATASET_LICENCE_URL, datasetLd, destinationFaqLd, destinationPageLd, organisationLd, rankingLd, webSiteLd } from "@/lib/seo/jsonld";
 import { areaById } from "@/lib/seo/areas";
 import operator from "@/config/operator.json";
 import { blockingComponents } from "@/lib/scoring/recommendations";
@@ -122,6 +122,12 @@ function InformationPage({locale,pageKey}:{locale:Locale;pageKey:"methodology"|"
           : c.vatPending}</p>
       </section></section>;
     })() : null}
+    {pageKey==="methodology" ? <section className="content-section legal-body data-licence"><section>
+      <h2>{copy.dataLicence.heading}</h2>
+      <p>{copy.dataLicence.body}</p>
+      <p>{copy.dataLicence.scope}</p>
+      <p><a href={DATASET_LICENCE_URL} rel="license noopener noreferrer" target="_blank">{copy.dataLicence.link}</a></p>
+    </section></section> : null}
     {pageKey==="methodology" && (() => {
       const withheld = getAllDestinations().filter((destination) => !destination.recommendationEligible);
       return <section className="content-section withheld-list">
