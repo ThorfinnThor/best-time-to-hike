@@ -233,6 +233,8 @@ test("methodology identifies the published dataset and its ERA5-Land source", {s
   assert.match(html, /"@type":"Dataset"/);
   assert.match(html, /https:\/\/doi\.org\/10\.24381\/ee82e357/);
   assert.match(html, /"temporalCoverage":"1991\/2025"/);
+  assert.match(html, /"license":"https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/"/);
+  for (const locale of ["en", "de"]) assert.match(page(`${locale}/${locale === "de" ? "methodik" : "methodology"}/index.html`), /rel="license noopener noreferrer"/);
 });
 
 test("both imprint pages carry the mandatory Copernicus DEM notices", {skip: !built}, () => {
