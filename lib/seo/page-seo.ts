@@ -148,7 +148,9 @@ export function pageSeo(page: PageId, locale: Locale): PageSeo {
       const entries = getRanking(page.month).entries;
       const leaders = entries.slice(0, 3).map((entry) => destinationName(entry, locale)).join(", ");
       return {
-        title: de ? `Beste Wanderziele im ${monthName(page.month, locale)}` : `The best hiking destinations in ${monthName(page.month, locale)}`,
+        // Worded after the searches that reach these pages ("where to hike in
+        // March", "hiking in December", "best places to hike in April").
+        title: de ? `Wandern im ${monthName(page.month, locale)}: die ${entries.length} besten Wanderziele` : `Where to hike in ${monthName(page.month, locale)}: the ${entries.length} best hiking destinations`,
         description: clamp(de
           ? `${entries.length} Ziele erfüllen im ${monthName(page.month, locale)} unsere Klimakriterien, sortiert nach Wanderwert.${leaders ? ` Vorne: ${leaders}.` : ""}`
           : `${entries.length} destinations clear our climate criteria in ${monthName(page.month, locale)}, ranked by hiking suitability.${leaders ? ` Leading: ${leaders}.` : ""}`),

@@ -116,6 +116,13 @@ test("every month ranking leads to its destinations' year-round pages and to the
       assert.equal(others.includes(`href="${links.themeRanking(locale, key, month)}/"`), expected, `${path} -> ${key}`);
     }
     assert.equal(others.includes(`href="${links.ranking(locale, month)}/"`), Boolean(theme), `${path} -> base ranking`);
+    // The summary answers the month above the cards, and structured data names the year-round pages.
+    assert.match(main, /<section class="content-section month-summary">/, `${path} has no summary`);
+    const lists = [...page(`${path.slice(1)}/index.html`).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+    const itemList = lists.find((data) => data["@type"] === "ItemList");
+    assert.ok(itemList && lists.some((data) => data["@type"] === "BreadcrumbList"), `${path} lacks ranking structured data`);
+    const first = getRanking(month, theme ? themes[theme] : "all").entries[0];
+    assert.ok(itemList.itemListElement[0].url.endsWith(`${links.destination(locale, first.slug)}/`), `${path} ItemList should start with ${first.slug}`);
   }
 });
 

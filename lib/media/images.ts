@@ -34,3 +34,5 @@ export const allImages = (): DestinationImage[] => [...usable].sort((a, b) => a.
  * Cards load this; only article heroes load the 2400px source.
  */
 export const cardFileFor = (file: string): string => file.replace(/\.webp$/, "-card.webp");
+/** The 640px card copy, offered beside the 960px one where the caller says how wide the card is drawn. */
+export const smallCardFileFor = (file: string): string => file.replace(/\.webp$/, "-card-640.webp");

@@ -54,14 +54,14 @@ export function RankingExplorer({ locale, theme, selectedMonth, entries = [] }: 
         const href = `${links.destinationMonth(locale, entry.slug, selectedMonth)}/`;
         return <article className="ranking-result-card" key={entry.slug} data-continent={entry.continent}>
           <a className="ranking-result-art" href={href} aria-label={`${destinationName(entry, locale)} · ${monthName(selectedMonth, locale)}`}>
-            <DestinationImage slug={entry.slug} name={destinationName(entry, locale)} region={entry.countryCode} priority={index < 2}/>
+            <DestinationImage slug={entry.slug} name={destinationName(entry, locale)} region={entry.countryCode} priority={index < 2} sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 980px) 46vw, 380px"/>
             {/* The number comes from a CSS counter, so it follows the region filter. */}
             <span className="ranking-result-number" aria-hidden="true"/>
             <span className="ranking-result-score"><ScoreRing score={entry.score} size="small" locale={locale}/></span>
           </a>
           <div className="ranking-result-body">
             <div className="ranking-result-heading"><div><span>{entry.countryCode}</span><h2><a href={`${links.destination(locale, entry.slug)}/`}>{destinationName(entry, locale)}</a></h2></div></div>
-            <p>{degreesC(entry.tempC, locale)} · {Math.round(entry.wet * 100)}% {copy.common.wetDays}</p>
+            <p>{`${degreesC(entry.tempC, locale)} · ${Math.round(entry.wet * 100)}% ${copy.common.wetDays}`}</p>
             <a className="ranking-result-link" href={href}>{copy.ranking.monthDetail(monthName(selectedMonth, locale))}</a>
           </div>
         </article>;
