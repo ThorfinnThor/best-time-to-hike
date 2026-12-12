@@ -53,8 +53,8 @@ export function datasetLd(locale: Locale) {
     temporalCoverage: `${manifest.climateNormal.startYear}/${manifest.climateNormal.endYear}`,
     dateModified: manifest.generatedAt,
     version: manifest.datasetVersion,
-    measurementTechnique: "Monthly aggregation of one selected 0.1 degree ERA5-Land model grid cell per destination",
-    variableMeasured: ["hiking-window temperature", "wet-day probability", "snow-cover probability", "daylight hours", "10 metre grid wind"],
+    measurementTechnique: "Monthly averages for one 0.1° by 0.1° area in the ERA5-Land climate model per destination",
+    variableMeasured: ["hiking-window temperature", "wet-day probability", "snow-cover probability", "daylight hours", "area-wide wind estimate at 10 metres"],
     distribution: [
       {"@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/data/hiking/manifest.json")},
       {"@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl("/data/hiking/search/destination-index.json")},
@@ -97,8 +97,8 @@ export function destinationFaqEntries(destination: PublicDestination, locale: Lo
   }
   entries.push({
     q: de ? `Worauf beziehen sich diese Werte?` : `What do these figures describe?`,
-    a: de ? `Auf eine ausgewählte ERA5-Land-Modellgitterzelle auf ${destination.representativeCell.modelElevationM} Metern, gemittelt über 1991 bis 2025. Es ist keine Vorhersage und keine Aussage über einzelne Wege.`
-          : `One selected ERA5-Land model grid cell at ${destination.representativeCell.modelElevationM} metres, averaged over 1991 to 2025. It is not a forecast and not a statement about individual trails.`});
+    a: de ? `Auf ein kleines Gebiet im Klimamodell ERA5-Land auf ${destination.representativeCell.modelElevationM} Metern, gemittelt über 1991 bis 2025. Es ist keine Vorhersage und keine Aussage über einzelne Wege.`
+          : `One small area in the ERA5-Land climate model at ${destination.representativeCell.modelElevationM} metres, averaged over 1991 to 2025. It is not a forecast and not a statement about individual trails.`});
 
   return entries;
 }
