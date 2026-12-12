@@ -40,20 +40,20 @@ const PAGES = [
   "en/methodology/index.html",
 ];
 
-test("the six December articles publish their dates, image credits and matching index metadata", {skip: !built}, () => {
+test("the December articles publish their dates, image credits and matching index metadata", {skip: !built}, () => {
   for (const locale of locales) {
-    const released = blogPostsForLocale(locale).filter((post) => post.publishedAt === "2026-12-06");
-    assert.equal(released.length, 6);
+    const released = blogPostsForLocale(locale).filter((post) => post.publishedAt?.startsWith("2026-12-"));
+    assert.equal(released.length, 8);
     const archive = page(`${locale}/blog/index.html`).replace(/<script[\s\S]*?<\/script>/g, "");
     const articleLinks = Array.from(archive.matchAll(/class="blog-card" href="([^"]+)"/g), (match) => match[1]);
-    assert.deepEqual(articleLinks.slice(0, 6), released.map((post) => `${links.blogPost(locale, post.slug)}/`));
+    assert.deepEqual(articleLinks.slice(0, released.length), released.map((post) => `${links.blogPost(locale, post.slug)}/`));
     for (const post of released) {
       const html = page(`${locale}/blog/${post.slug}/index.html`);
       const body = html.replace(/<script[\s\S]*?<\/script>/g, "");
       const image = imageFor(post.heroImageSlug!)!;
       assert.match(body, /<meta name="robots" content="index, follow"/);
       assert.ok(body.includes(`<link rel="canonical" href="https://besttimetohike.com/${locale}/blog/${post.slug}/"`));
-      assert.match(body, /<time dateTime="2026-12-06">/);
+      assert.ok(body.includes(`<time dateTime="${post.publishedAt}">`));
       const data = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs), (match) => JSON.parse(match[1]));
       const article = data.flatMap((entry) => Array.isArray(entry) ? entry : entry["@graph"] ?? [entry]).find((entry) => entry["@type"] === "BlogPosting");
       assert.ok(article, `${post.slug}: missing article structured data`);
