@@ -35,6 +35,8 @@ import { hikingPortugalGeresSerraDaEstrela } from "./hiking-portugal-geres-serra
 import { picosDeEuropaHikingBestMonthsRainfall } from "./picos-de-europa-hiking-best-months-rainfall";
 import { costaRicaHikingArenalChirripo } from "./costa-rica-hiking-arenal-chirripo";
 import { highTatrasHikingOctoberSnowDaylight } from "./high-tatras-hiking-october-snow-daylight";
+import { gr20CorsicaJuneJulySeptember } from "./gr20-corsica-june-july-september";
+import { mountRainierOlympicHikingSeasonSnow } from "./mount-rainier-olympic-hiking-season-snow";
 
 export const BLOG_POSTS: readonly BlogPost[] = [
   dryDoesNotMeanHikeable,
@@ -73,4 +75,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   picosDeEuropaHikingBestMonthsRainfall,
   costaRicaHikingArenalChirripo,
   highTatrasHikingOctoberSnowDaylight,
+  gr20CorsicaJuneJulySeptember,
+  mountRainierOlympicHikingSeasonSnow,
 ];
