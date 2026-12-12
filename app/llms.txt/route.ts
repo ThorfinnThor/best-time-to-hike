@@ -30,19 +30,19 @@ export function GET() {
     "## Dataset",
     `- Status: ${manifest.datasetStatus} (algorithm ${manifest.algorithmVersion})`,
     `- Source: ERA5-Land hourly time series, ${manifest.climateNormal.startYear}-${manifest.climateNormal.endYear}, DOI 10.24381/ee82e357`,
-    `- Destinations: ${destinations.length}; each represented by one selected 0.1 degree model grid cell`,
+    `- Destinations: ${destinations.length}; climate data for one selected 0.1° by 0.1° area per destination`,
     `- Recommendation-eligible destination-months: ${destinations.reduce((sum, d) => sum + d.months.filter((m) => m.recommendationEligible).length, 0)} of ${destinations.length * 12}`,
     "",
     "## What this data does not support",
     "- It is a historical climate average, not a forecast for any date.",
-    "- Each destination is one model grid cell, not a whole region and not any specific trail.",
-    "- Wind is coarse 10 metre grid wind. It is not exposed-trail or gust information.",
+    "- The climate figures cover a small area at a stated elevation. Conditions can vary along a trail.",
+    "- Wind data are area-wide 10 metre estimates. Check local forecasts for gusts and wind on exposed trails.",
     `- ${withheld.length} destinations carry no recommendation at all; see below.`,
     "",
     "## Destinations with no recommendation",
     ...withheld.map((destination) => {
       const reason = destination.recommendationHoldReason === "persistent-snow"
-        ? "snow in all twelve months at the selected cell"
+        ? "snow in all twelve months in the selected area"
         : `no month clears every critical component (${profileFor(destination).limitingFactor ?? "mixed"})`;
       return `- ${destination.name} (${destination.countryName}): ${reason}`;
     }),

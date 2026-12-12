@@ -98,8 +98,8 @@ function rangeSection(f: AreaFacts, label: string, locale: Locale): Section {
       ? `${low.name} erfüllt die Kriterien in ${months(lowMonths, locale)} (${season(low, locale)}), ${high.name} in ${months(highMonths, locale)} (${season(high, locale)}).`
       : `${low.name} clears the criteria in ${months(lowMonths, locale)} (${season(low, locale)}), ${high.name} in ${months(highMonths, locale)} (${season(high, locale)}).`);
   const paragraphs = [de
-    ? `Die ausgewählten Gitterzellen reichen von ${lowM} Metern bei ${low.name} bis ${highM} Metern bei ${high.name}, der Median liegt bei ${num(f.medianElevationM, locale)} Metern. ${ends}`
-    : `The selected grid cells run from ${lowM} metres at ${low.name} to ${highM} metres at ${high.name}, with a median of ${num(f.medianElevationM, locale)} metres. ${ends}`];
+    ? `Die Klimadaten gelten für Höhen zwischen ${lowM} Metern bei ${low.name} und ${highM} Metern bei ${high.name}. Bei mindestens der Hälfte der Ziele beträgt die zugrunde gelegte Höhe höchstens ${num(f.medianElevationM, locale)} Meter. ${ends}`
+    : `The climate data cover elevations from ${lowM} metres at ${low.name} to ${highM} metres at ${high.name}. The median elevation across the destinations is ${num(f.medianElevationM, locale)} metres. ${ends}`];
 
   const single = (group: AreaFacts["longest"]) => group.destinations.length === 1 ? group.destinations[0] : null;
   const longest = single(f.longest), shortest = single(f.shortest);
@@ -188,8 +188,8 @@ function scope(f: AreaFacts, locale: Locale): Section {
   const de = locale === "de";
   return {heading: de ? "Wofür diese Zahlen gelten" : "What these figures cover",
     paragraphs: [de
-      ? `Jedes Ziel wird durch eine einzige ausgewählte ERA5-Land-Gitterzelle beschrieben, gemittelt über 1991 bis 2025. Die Angaben oben fassen diese ${f.count} Zellen zusammen. Sie sind keine Karte der ganzen Region und keiner Route, und sie sind keine Vorhersage.`
-      : `Each destination is described by one selected ERA5-Land grid cell, averaged over 1991 to 2025. The figures above summarise those ${f.count} cells. They are not a map of the whole area or of any route, and they are not a forecast.`]};
+      ? `Für jedes Wanderziel betrachten wir ein kleines Gebiet im Klimamodell ERA5-Land. Oben vergleichen wir die Klimadaten dieser ${f.count} Gebiete aus den Jahren 1991 bis 2025. Prüfe für deine konkrete Route die aktuelle Vorhersage und den Wegzustand.`
+      : `We use ERA5-Land climate data for one small area at each hiking destination. The figures above compare those ${f.count} areas using data from 1991 to 2025. Check the current forecast and trail conditions for your route.`]};
 }
 
 export function areaSections(area: Area, locale: Locale): Section[] {

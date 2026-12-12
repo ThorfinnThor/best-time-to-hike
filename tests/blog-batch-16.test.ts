@@ -74,7 +74,7 @@ test("the GR20 article preserves the heat–precipitation trade-off without clai
     ]));
     assert.equal(blocks.find((b: RecordJson) => b.type === "metricCallout").value, `${n(july.temperatureHikingP10C)}–${n(july.temperatureHikingP90C)} °C`);
     const prose = JSON.stringify(blocks);
-    assert.match(prose, locale === "en" ? /not.*calendar/i : /kein Kalender/);
+    assert.match(prose, locale === "en" ? /not.*calendar/i : /Prüfen Sie dann die Wegbedingungen und ob die Hütten/);
     assert.match(prose, locale === "en" ? /drinking-water availability/ : /Trinkwasserverfügbarkeit/);
   }
 });

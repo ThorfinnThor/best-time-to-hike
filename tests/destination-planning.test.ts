@@ -57,12 +57,13 @@ test("every destination renders useful metrics and only links eligible months in
   }
 });
 
-test("all exported pages remove public confidence and component-score cards", {skip: !built}, () => {
+test("exported pages keep climate language clear and omit confidence and component-score cards", {skip: !built}, () => {
   for (const locale of ["en", "de"]) {
     for (const entry of readdirSync(`out/${locale}`, {recursive: true, encoding: "utf8"})) {
       if (!entry.endsWith(".html")) continue;
       const content = readFileSync(`out/${locale}/${entry}`, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
       assert.doesNotMatch(content, /data confidence|Datenvertrauen|Six components|class="component-grid/i, entry);
+      assert.doesNotMatch(content, /Modell[- ]?(?:gitter)?zell|Gitterzell|Gitterprob|Gitterpunkt|Gitterergebnis|Zellmodell|Klimazell|Modellhöhe|ausgewählte(?: repräsentative)? zelle|\b(?:model[- ](?:grid[- ])?|grid[- ])cells?\b|selected(?: representative)? cell|model elevation|grid-area wind/i, entry);
     }
   }
 });

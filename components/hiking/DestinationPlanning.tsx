@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale, PublicDestination, PublicMonth } from "@/lib/data/types";
 import { monthName } from "@/lib/i18n/config";
 import { links } from "@/lib/i18n/links";
-import { planningCopy } from "@/lib/i18n/planning";
+import { climateAreaNotes, planningCopy } from "@/lib/i18n/planning";
 import { cellLabel, degreesC, metres } from "@/lib/format";
 import { daylightDuration, planningNumber as number, hikingSources, planningRules as rules, typicalWetDays } from "@/lib/presentation/destination-planning";
 import { countryName, destinationName } from "@/lib/i18n/names";
@@ -10,12 +10,13 @@ import { countryName, destinationName } from "@/lib/i18n/names";
 export function PlanningContext({ destination, locale }: { destination: PublicDestination; locale: Locale }) {
   const c = planningCopy[locale];
   const cell = destination.representativeCell;
+  const areaNote = cell.overrideReason ? climateAreaNotes[destination.slug]?.[locale] : undefined;
   const source = Object.hasOwn(hikingSources, destination.slug) ? hikingSources[destination.slug] : undefined;
   return <div className="planning-context">
     <div><h3>{c.scope}</h3><p>{c.scopeText}</p><p><strong>{c.elevation}: {metres(cell.modelElevationM, locale)}</strong> · {c.period}: {rules.normal.startYear}–{rules.normal.endYear}</p><p>{c.wind}</p>
       <details><summary>{c.definitions}</summary>
-        <p>{c.coordinates}: {cellLabel(cell.lat, cell.lon)}{cell.overrideLabel ? ` · ${cell.overrideLabel}` : ""}</p>
-        {cell.overrideReason ? <p>{cell.overrideReason}</p> : null}
+        <p>{c.coordinates}: {cellLabel(cell.lat, cell.lon)}</p>
+        {areaNote ? <p>{areaNote}</p> : null}
         <p>{c.window} {rules.hikingWindowLocal.start}–{rules.hikingWindowLocal.end}.</p>
         <p>{c.wetDefinition} {rules.wetDayThresholdMm} {c.wetEnd}</p>
         <p>{c.snowDefinition} {rules.snowCoverThreshold * 100}% {c.snowCover} {c.or} {rules.snowDepthThresholdM * 100} cm {c.snowDepth}.</p>
