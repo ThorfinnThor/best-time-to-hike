@@ -69,6 +69,7 @@ test("the approved index stays at its editorial target, not thousands of templat
     `${total} pages are indexable; the version-controlled editorial target is ${publicIndexTargetUrlCount()}.`);
   assert.equal(byKind.destination ?? 0, editorialDestinationSlugs().length * 2,
     "every selected destination article should be indexable in both languages");
-  assert.ok((byKind.ranking ?? 0) + (byKind.themeRanking ?? 0) + (byKind.areaRanking ?? 0) + (byKind.blogPost ?? 0) > total * 0.4,
-    "at least 40 percent of the public index should remain substantive ranking, area and long-form editorial pages");
+  assert.equal(byKind.ranking ?? 0, 24, "the twelve month rankings stay indexable in both languages");
+  assert.equal(byKind.themeRanking ?? 0, 0, "theme rankings are filtered slices of the month ranking and stay out of the index");
+  assert.equal(byKind.areaRanking ?? 0, 0, "area pages are template summaries and stay out of the index");
 });

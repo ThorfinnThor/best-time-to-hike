@@ -28,6 +28,7 @@ import { countryName, destinationName } from "@/lib/i18n/names";
  *                                           point; the destination page makes
  *                                           the same claim with more around it
  *   ranking, comparison          index      genuinely different lists
+ *   theme and area rankings      noindex    filtered slices and template summaries
  *   finder, legal pages          noindex    tool and boilerplate
  */
 export interface PageSeo { title: string; description: string; index: boolean; reasons: string[] }
@@ -169,19 +170,23 @@ export function pageSeo(page: PageId, locale: Locale): PageSeo {
         description: clamp(de
           ? `Beste Zeit: ${peak}. ${area.destinations.length} Ziele von ${profile.elevationMinM} bis ${profile.elevationMaxM} Metern, vorne ${leaders}.`
           : `Best time: ${peak}. ${area.destinations.length} destinations from ${profile.elevationMinM} to ${profile.elevationMaxM} metres, led by ${leaders}.`),
-        // An area page ranks a real set and says something specific about its
-        // season, so it earns an index slot where a month slice of the same
-        // set would not.
-        index: publicIndexingEnabled(),
-        reasons: publicIndexingEnabled() ? [] : ["public-indexing-not-approved"]};
+        // Crawlable, not indexed. Every area page is the same template over a
+        // different subset of destinations, with prose generated from the
+        // figures. After the December 2026 visibility loss the operator chose
+        // to keep such pages out of the index (scaled-content risk); they
+        // ranked at positions 50-90 and drew no clicks.
+        index: false,
+        reasons: ["template-summary-of-destination-pages"]};
     }
     case "themeRanking": return {
       title: t(locale).ranking.themeTitle(t(locale).ranking.themes[page.theme], monthName(page.month, locale)),
       description: clamp(de
         ? `Eine gefilterte Auswahl für ${monthName(page.month, locale)} aus dem historischen Zeitraum 1991 bis 2025.`
         : `A filtered shortlist for ${monthName(page.month, locale)}, drawn from the 1991-2025 historical period.`),
-      index: publicIndexingEnabled(),
-      reasons: publicIndexingEnabled() ? [] : ["public-indexing-not-approved"]};
+      // Crawlable, not indexed: a filtered slice of the month ranking, so 72
+      // near-duplicates of 24 pages that answer the same question.
+      index: false,
+      reasons: ["filtered-subset-of-month-ranking"]};
     case "blogIndex": {
       const indexable = publicIndexingEnabled() && blogIndexMayBeIndexed();
       return {
